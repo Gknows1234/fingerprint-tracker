@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Comprehensive Browser Fingerprinting & Tracking Demo">
+    <title>Advanced Fingerprint Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cesium.com/downloads/cesiumjs/releases/1.99/Build/Cesium/Cesium.js"></script>
+    <link href="https://cesium.com/downloads/cesiumjs/releases/1.99/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Browser Fingerprint Tracker</h1>
+            <p>Advanced Device Intelligence & Behavior Analysis</p>
+        </header>
+
+        <div class="grid">
+            <!-- Hero Card: Unique IDs -->
+            <div class="card hero-card wide">
+                <div class="card-title">YOUR UNIQUE IDS</div>
+                <div class="main-id" id="fp-hash">Calculating...</div>
+                <div class="sub-id">Browser Fingerprint</div>
+
+                <div class="main-id" id="xb-hash">...</div>
+                <div class="sub-id">Cross-Browser ID</div>
+
+                <div class="confidence">Confidence: <span id="confidence">...</span></div>
+            </div>
+
+            <!-- Location -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="icon">🌍</span> Location
+                </div>
+                <div class="card-body">
+                    <div class="data-row"><span class="label">IP Address</span><span class="value"
+                            id="ip-address">...</span></div>
+                    <div class="data-row"><span class="label">City</span><span class="value" id="city">...</span></div>
+                    <div class="data-row"><span class="label">Region</span><span class="value" id="region">...</span>
+                    </div>
+                    <div class="data-row"><span class="label">Country</span><span class="value" id="country">...</span>
+                    </div>
+                    <div class="data-row"><span class="label">Coordinates</span><span class="value"
+                            id="coordinates">...</span></div>
+                    <div class="data-row"><span class="label">Timezone</span><span class="value"
+                            id="timezone-loc">...</span></div>
+                    <div class="data-row"><span class="label">ISP</span><span class="value" id="isp">...</span></div>
+                    <div class="data-row"><span class="label">Organization</span><span class="value"
+                            id="organization">...</span></div>
+                </div>
+            </div>
+
+            <!-- Advertisers Data -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="icon">💰</span> What Advertisers Know
+                </div>
+                <div class="card-body">
+                    <div class="data-row"><span class="label">Human Score</span><span class="value"
+                            id="human-score">...</span></div>
+                    <div class="data-row"><span class="label">Fraud Risk</span><span class="value"
+                            id="fraud-risk">...</span></div>
+                    <div class="data-row"><span class="label">Device Tier</span><span class="value"
+                            id="device-tier">...</span></div>
+                    <div class="data-row"><span class="label">Device Value</span><span class="value"
+                            id="device-value">...</span></div>
+                    <div class="data-row"><span class="label">Device Age</span><span class="value"
+                            id="device-age">...</span></div>
+                    <div class="data-row"><span class="label">Country</span><span class="value"
+                            id="ad-country">...</span></div>
+                </div>
+            </div>
+
+            <!-- User Profile -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="icon">👤</span> Who They Think You Are
+                </div>
+                <div class="card-body" id="user-profile">
+                    <!-- Populated by JS -->
+                    <div class="value loading">Analyzing...</div>
+                </div>
+            </div>
+
+            <!-- Interests -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="icon">⭐</span> Inferred Interests
+                </div>
+                <div class="card-body" id="interests">
+                    <div class="value loading">Analyzing...</div>
+                </div>
+            </div>
+
+            <!-- Bot Detection -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="icon">🤖</span> Bot Detection Flags
+                </div>
+                <div class="card-body" id="bot-flags">
+                    <div class="value loading">Checking...</div>
+                </div>
+            </div>
+
+            <!-- Fraud Risk -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="icon">⚠️</span> Fraud Risk Factors
+                </div>
+                <div class="card-body" id="fraud-factors">
+                    <div class="value loading">Checking...</div>
+                </div>
+            </div>
+
+            <!-- Cross Browser Tracking -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="icon">❌</span> Cross-Browser Tracking
+                </div>
+                <div class="card-body">
+                    <div class="data-row"><span class="label">Screen</span><span class="value" id="cb-screen">...</span>
+                    </div>
+                    <div class="data-row"><span class="label">Color Depth</span><span class="value"
+                            id="cb-color">...</span></div>
+                    <div class="data-row"><span class="label">Pixel Ratio</span><span class="value"
+                            id="cb-pixel">...</span></div>
+                    <div class="data-row"><span class="label">CPU Cores</span><span class="value" id="cb-cpu">...</span>
+                    </div>
+                    <div class="data-row"><span class="label">RAM</span><span class="value" id="cb-ram">...</span></div>
+                    <div class="data-row"><span class="label">Timezone</span><span class="value" id="cb-tz">...</span>
+                    </div>
+                    <div class="data-row"><span class="label">Language</span><span class="value" id="cb-lang">...</span>
+                    </div>
+                    <div class="data-row"><span class="label">Platform</span><span class="value"
+                            id="cb-platform">...</span></div>
+                    <div class="data-row"><span class="label">Touch Points</span><span class="value"
+                            id="cb-touch">...</span></div>
+                    <div class="data-row"><span class="label">Fonts</span><span class="value" id="cb-fonts">...</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Local Network -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="icon">🏠</span> Local Network
+                </div>
+                <div class="card-body" id="local-ips">
+                    <div class="value loading">Scanning...</div>
+                </div>
+            </div>
+
+            <!-- Browser Info -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="icon">🌐</span> Browser
+                </div>
+                <div class="card-body">
+                    <div class="data-row"><span class="label">User Agent</span><span class="value"
+                            id="user-agent">...</span></div>
+                    <div class="data-row"><span class="label">Languages</span><span class="value"
+                            id="languages">...</span></div>
+                    <div class="data-row"><span class="label">Referrer</span><span class="value"
+                            id="referrer">...</span></div>
+                    <div class="data-row"><span class="label">Platform</span><span class="value"
+                            id="platform">...</span></div>
+                    <div class="data-row"><span class="label">Language</span><span class="value"
+                            id="language">...</span></div>
+                    <div class="data-row"><span class="label">Do Not Track</span><span class="value" id="dnt">...</span>
+                    </div>
+                    <div class="data-row"><span class="label">GPC</span><span class="value" id="gpc">...</span></div>
+                    <div class="data-row"><span class="label">Cookies</span><span class="value" id="cookies">...</span>
+                    </div>
+                    <div class="data-row"><span class="label">LocalStorage</span><span class="value"
+                            id="localstorage">...</span></div>
+                    <div class="data-row"><span class="label">SessionStorage</span><span class="value"
+                            id="sessionstorage">...</span></div>
+                    <div class="data-row"><span class="label">IndexedDB</span><span class="value"
+                            id="indexeddb">...</span></div>
+                    <div class="data-row"><span class="label">PDF Viewer</span><span class="value"
+                            id="pdf-viewer">...</span></div>
+                </div>
+            </div>
+
+            <!-- Client Hints -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="icon">🔍</span> Client Hints
+                </div>
+                <div class="card-body">
+                    <div class="data-row"><span class="label">Architecture</span><span class="value"
+                            id="ch-arch">...</span></div>
+                    <div class="data-row"><span class="label">Bitness</span><span class="value"
+                            id="ch-bitness">...</span></div>
+                    <div class="data-row"><span class="label">Mobile</span><span class="value" id="ch-mobile">...</span>
+                    </div>
+                    <div class="data-row"><span class="label">Model</span><span class="value" id="ch-model">...</span>
+                    </div>
+                    <div class="data-row"><span class="label">Platform Ver</span><span class="value"
+                            id="ch-platform">...</span></div>
+                    <div class="data-row"><span class="label">Browsers</span><span class="value"
+                            id="ch-versions">...</span></div>
+                </div>
+            </div>
+
+            <!-- Display -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="icon">💻</span> Display
+                </div>
+                <div class="card-body">
+                    <div class="data-row"><span class="label">Screen</span><span class="value"
+                            id="disp-screen">...</span></div>
+                    <div class="data-row"><span class="label">Window</span><span class="value"
+                            id="disp-window">...</span></div>
+                    <div class="data-row"><span class="label">Color Depth</span><span class="value"
+                            id="disp-color">...</span></div>
+                    <div class="data-row"><span class="label">Pixel Ratio</span><span class="value"
+                            id="disp-pixel">...</span></div>
+                    <div class="data-row"><span class="label">Orientation</span><span class="value"
+                            id="disp-orient">...</span></div>
+                    <div class="data-row"><span class="label">Touch Points</span><span class="value"
+                            id="disp-touch">...</span></div>
+                </div>
+            </div>
+
+            <!-- Hardware -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="icon">⚙️</span> Hardware
+                </div>
+                <div class="card-body">
+                    <div class="data-row"><span class="label">CPU Cores</span><span class="value" id="hw-cpu">...</span>
+                    </div>
+                    <div class="data-row"><span class="label">RAM</span><span class="value" id="hw-ram">...</span></div>
+                    <div class="data-row"><span class="label">GPU Vendor</span><span class="value"
+                            id="hw-gpu-vendor">...</span></div>
+                    <div class="data-row"><span class="label">GPU</span><span class="value" id="hw-gpu">...</span></div>
+                    <div class="data-row"><span class="label">WebGL</span><span class="value" id="hw-webgl">...</span>
+                    </div>
+                    <div class="data-row"><span class="label">Extensions</span><span class="value"
+                            id="hw-webgl-ext">...</span></div>
+                </div>
+            </div>
+
+            <!-- Network -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="icon">📶</span> Network
+                </div>
+                <div class="card-body">
+                    <div class="data-row"><span class="label">Connection</span><span class="value"
+                            id="net-conn">...</span></div>
+                    <div class="data-row"><span class="label">Downlink</span><span class="value"
+                            id="net-downlink">...</span></div>
+                    <div class="data-row"><span class="label">RTT</span><span class="value" id="net-rtt">...</span>
+                    </div>
+                    <div class="data-row"><span class="label">Data Saver</span><span class="value"
+                            id="net-saver">...</span></div>
+                    <div class="data-row"><span class="label">Battery</span><span class="value"
+                            id="net-battery">...</span></div>
+                    <div class="data-row"><span class="label">Charging</span><span class="value"
+                            id="net-charging">...</span></div>
+                    <div class="data-row"><span class="label">WebRTC</span><span class="value"
+                            id="net-webrtc">...</span></div>
+                </div>
+            </div>
+
+            <!-- Media Devices -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="icon">🎙️</span> Media Devices
+                </div>
+                <div class="card-body">
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-value" id="media-mic">0</div>
+                            <div class="stat-label">Mics</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="media-cam">0</div>
+                            <div class="stat-label">Cams</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="media-spk">0</div>
+                            <div class="stat-label">Speakers</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Storage -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="icon">💾</span> Storage
+                </div>
+                <div class="card-body">
+                    <div class="data-row"><span class="label">Used</span><span class="value"
+                            id="storage-used">...</span></div>
+                    <div class="data-row"><span class="label">Quota</span><span class="value"
+                            id="storage-quota">...</span></div>
+                    <div class="data-row"><span class="label">Usage %</span><span class="value"
+                            id="storage-percent">...</span></div>
+                </div>
+            </div>
+
+            <!-- Permissions -->
+            <div class="card wide">
+                <div class="card-header">
+                    <span class="icon">🔒</span> Permissions
+                </div>
+                <div class="card-body permissions-grid">
+                    <div class="perm-item"><span class="name">Geolocation</span><span class="status"
+                            id="perm-geolocation">...</span></div>
+                    <div class="perm-item"><span class="name">Notifications</span><span class="status"
+                            id="perm-notifications">...</span></div>
+                    <div class="perm-item"><span class="name">Camera</span><span class="status"
+                            id="perm-camera">...</span></div>
+                    <div class="perm-item"><span class="name">Microphone</span><span class="status"
+                            id="perm-microphone">...</span></div>
+                    <div class="perm-item"><span class="name">Accelerometer</span><span class="status"
+                            id="perm-accelerometer">...</span></div>
+                    <div class="perm-item"><span class="name">Gyroscope</span><span class="status"
+                            id="perm-gyroscope">...</span></div>
+                    <div class="perm-item"><span class="name">Magnetometer</span><span class="status"
+                            id="perm-magnetometer">...</span></div>
+                    <div class="perm-item"><span class="name">Clipboard Read</span><span class="status"
+                            id="perm-clipboard-read">...</span></div>
+                    <div class="perm-item"><span class="name">Clipboard Write</span><span class="status"
+                            id="perm-clipboard-write">...</span></div>
+                </div>
+            </div>
+
+            <!-- API Support -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="icon">🔌</span> API Support
+                </div>
+                <div class="card-body">
+                    <div class="data-row"><span class="label">Bluetooth</span><span class="value"
+                            id="api-bluetooth">...</span></div>
+                    <div class="data-row"><span class="label">USB</span><span class="value" id="api-usb">...</span>
+                    </div>
+                    <div class="data-row"><span class="label">MIDI</span><span class="value" id="api-midi">...</span>
+                    </div>
+                    <div class="data-row"><span class="label">Gamepads</span><span class="value"
+                            id="api-gamepads">...</span></div>
+                    <div class="data-row"><span class="label">WebGPU</span><span class="value"
+                            id="api-webgpu">...</span></div>
+                    <div class="data-row"><span class="label">SharedArrayBuffer</span><span class="value"
+                            id="api-sharedbuffer">...</span></div>
+                </div>
+            </div>
+
+            <!-- Fingerprints -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="icon">🔑</span> Fingerprints
+                </div>
+                <div class="card-body">
+                    <div class="data-row"><span class="label">Canvas Hash</span><span class="value hash"
+                            id="fp-canvas">...</span></div>
+                    <div class="data-row"><span class="label">Audio Hash</span><span class="value hash"
+                            id="fp-audio">...</span></div>
+                    <div class="data-row"><span class="label">WebGL Hash</span><span class="value hash"
+                            id="fp-webgl">...</span></div>
+                    <div class="data-row"><span class="label">Fonts Detected</span><span class="value"
+                            id="fp-fonts">...</span></div>
+                    <div class="data-row"><span class="label">Speech Voices</span><span class="value"
+                            id="fp-voices">...</span></div>
+                    <div class="data-row"><span class="label">Voices Hash</span><span class="value hash"
+                            id="fp-voices-hash">...</span></div>
+                    <div class="data-row"><span class="label">Timezone</span><span class="value" id="fp-tz">...</span>
+                    </div>
+                    <div class="data-row"><span class="label">TZ Offset</span><span class="value"
+                            id="fp-tz-offset">...</span></div>
+                </div>
+            </div>
+
+            <!-- Tracking Detection -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="icon">🕵️</span> Tracking Detection
+                </div>
+                <div class="card-body">
+                    <div class="data-row"><span class="label">Ad Blocker</span><span class="value"
+                            id="track-adblock">...</span></div>
+                    <div class="data-row"><span class="label">Do Not Track</span><span class="value"
+                            id="track-dnt">...</span></div>
+                    <div class="data-row"><span class="label">GPC</span><span class="value" id="track-gpc">...</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Browser Analysis -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="icon">🧠</span> Browser Analysis
+                </div>
+                <div class="card-body">
+                    <div class="data-row"><span class="label">Browser</span><span class="value"
+                            id="ba-browser">...</span></div>
+                    <div class="data-row"><span class="label">Hardware</span><span class="value"
+                            id="ba-family">...</span></div>
+                    <div class="data-row"><span class="label">Incognito</span><span class="value"
+                            id="ba-incognito">...</span></div>
+                    <div class="data-row"><span class="label">Automated</span><span class="value"
+                            id="ba-automated">...</span></div>
+                    <div class="data-row"><span class="label">Headless</span><span class="value"
+                            id="ba-headless">...</span></div>
+                    <div class="data-row"><span class="label">VM</span><span class="value" id="ba-vm">...</span></div>
+                    <div class="data-row"><span class="label">History Length</span><span class="value"
+                            id="ba-history">...</span></div>
+                </div>
+            </div>
+
+            <!-- System Preferences -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="icon">🎨</span> System Preferences
+                </div>
+                <div class="card-body">
+                    <div class="data-row"><span class="label">Color Scheme</span><span class="value"
+                            id="pref-scheme">...</span></div>
+                    <div class="data-row"><span class="label">Motion</span><span class="value"
+                            id="pref-motion">...</span></div>
+                    <div class="data-row"><span class="label">Transparency</span><span class="value"
+                            id="pref-transparency">...</span></div>
+                    <div class="data-row"><span class="label">Contrast</span><span class="value"
+                            id="pref-contrast">...</span></div>
+                    <div class="data-row"><span class="label">Forced Colors</span><span class="value"
+                            id="pref-forced">...</span></div>
+                    <div class="data-row"><span class="label">Color Gamut</span><span class="value"
+                            id="pref-gamut">...</span></div>
+                    <div class="data-row"><span class="label">HDR</span><span class="value" id="pref-hdr">...</span>
+                    </div>
+                    <div class="data-row"><span class="label">Inverted</span><span class="value"
+                            id="pref-inverted">...</span></div>
+                </div>
+            </div>
+
+            <!-- Media Codecs -->
+            <div class="card wide">
+                <div class="card-header">
+                    <span class="icon">🎥</span> Media Codecs
+                </div>
+                <div class="card-body">
+                    <div class="data-row"><span class="label">Video Codecs</span><span class="value"
+                            id="codec-video">...</span></div>
+                    <div class="data-row"><span class="label">Audio Codecs</span><span class="value"
+                            id="codec-audio">...</span></div>
+                    <div class="stats-grid" style="margin-top: 10px;">
+                        <div class="stat-item">
+                            <div class="stat-value" style="font-size:1rem;" id="codec-widevine">...</div>
+                            <div class="stat-label">Widevine</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" style="font-size:1rem;" id="codec-fairplay">...</div>
+                            <div class="stat-label">FairPlay</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" style="font-size:1rem;" id="codec-playready">...</div>
+                            <div class="stat-label">PlayReady</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sensors -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="icon">🧭</span> Sensors
+                </div>
+                <div class="card-body">
+                    <div class="data-row"><span class="label">Accelerometer</span><span class="value"
+                            id="sensor-accel">...</span></div>
+                    <div class="data-row"><span class="label">Gyroscope</span><span class="value"
+                            id="sensor-gyro">...</span></div>
+                    <div class="data-row"><span class="label">Magnetometer</span><span class="value"
+                            id="sensor-mag">...</span></div>
+                    <div class="data-row"><span class="label">Umbient Light</span><span class="value"
+                            id="sensor-light">...</span></div>
+                    <div class="data-row"><span class="label">Proximity</span><span class="value"
+                            id="sensor-prox">...</span></div>
+                    <div class="data-row"><span class="label">Linear Accel</span><span class="value"
+                            id="sensor-linear">...</span></div>
+                    <div class="data-row"><span class="label">Gravity</span><span class="value"
+                            id="sensor-gravity">...</span></div>
+                    <div class="data-row"><span class="label">Orientation</span><span class="value"
+                            id="sensor-orient">...</span></div>
+                </div>
+            </div>
+
+            <!-- JS Memory -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="icon">🐏</span> JS Memory
+                </div>
+                <div class="card-body">
+                    <div class="data-row"><span class="label">Heap Limit</span><span class="value"
+                            id="mem-limit">...</span></div>
+                    <div class="data-row"><span class="label">Total Heap</span><span class="value"
+                            id="mem-total">...</span></div>
+                    <div class="data-row"><span class="label">Used Heap</span><span class="value"
+                            id="mem-used">...</span></div>
+                </div>
+            </div>
+
+            <!-- Web APIs -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="icon">🌐</span> Web APIs
+                </div>
+                <div class="card-body data-compact">
+                    <div class="data-item">
+                        <div class="label">Service Worker</div>
+                        <div class="value" id="wapi-sw">...</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="label">Web Worker</div>
+                        <div class="value" id="wapi-ww">...</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="label">WebAssembly</div>
+                        <div class="value" id="wapi-wasm">...</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="label">WebSocket</div>
+                        <div class="value" id="wapi-ws">...</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="label">WebRTC</div>
+                        <div class="value" id="wapi-rtc">...</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="label">Notifications</div>
+                        <div class="value" id="wapi-notif">...</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="label">Push API</div>
+                        <div class="value" id="wapi-push">...</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="label">Payment</div>
+                        <div class="value" id="wapi-pay">...</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="label">Credentials</div>
+                        <div class="value" id="wapi-cred">...</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="label">Clipboard</div>
+                        <div class="value" id="wapi-clip">...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Advanced Fingerprints -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="icon">🧬</span> Advanced Fingerprints
+                </div>
+                <div class="card-body">
+                    <div class="data-row"><span class="label">Math Hash</span><span class="value hash"
+                            id="adv-math">...</span></div>
+                    <div class="data-row"><span class="label">Timing Hash</span><span class="value hash"
+                            id="adv-timing">...</span></div>
+                    <div class="data-row"><span class="label">Error Hash</span><span class="value hash"
+                            id="adv-error">...</span></div>
+                    <div class="data-row"><span class="label">Nav Props</span><span class="value"
+                            id="adv-nav">...</span></div>
+                    <div class="data-row"><span class="label">Win Props</span><span class="value"
+                            id="adv-win">...</span></div>
+                    <div class="data-row"><span class="label">Max Downlink</span><span class="value"
+                            id="adv-downlink">...</span></div>
+                </div>
+            </div>
+
+            <!-- Real-time Behavior Section -->
+            <div class="section-header wide">
+                <span class="icon">📊</span> Real-time Behavior Tracking <span class="badge live">LIVE</span>
+            </div>
+
+            <!-- Mouse Behavior -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="icon">🖱️</span> Mouse Behavior
+                </div>
+                <div class="card-body">
+                    <div class="data-row"><span class="label">Speed</span><span class="value" id="beh-mouse-speed">0
+                            px/s</span></div>
+                    <div class="data-row"><span class="label">Acceleration</span><span class="value"
+                            id="beh-mouse-accel">0</span></div>
+                    <div class="data-row"><span class="label">Movements</span><span class="value"
+                            id="beh-mouse-moves">0</span></div>
+                    <div class="data-row"><span class="label">Distance</span><span class="value" id="beh-mouse-dist">0
+                            px</span></div>
+                    <div class="data-row"><span class="label">Idle Time</span><span class="value"
+                            id="beh-mouse-idle">0s</span></div>
+                    <div class="data-row"><span class="label">Clicks</span><span class="value"
+                            id="beh-mouse-clicks">0</span></div>
+                    <div class="data-row"><span class="label">Click Interval</span><span class="value"
+                            id="beh-mouse-interval">0ms</span></div>
+                </div>
+            </div>
+
+            <!-- Scroll Behavior -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="icon">📜</span> Scroll Behavior
+                </div>
+                <div class="card-body">
+                    <div class="data-row"><span class="label">Speed</span><span class="value" id="beh-scroll-speed">0
+                            px/s</span></div>
+                    <div class="data-row"><span class="label">Max Depth</span><span class="value"
+                            id="beh-scroll-depth">0%</span></div>
+                    <div class="data-row"><span class="label">Dir Changes</span><span class="value"
+                            id="beh-scroll-changes">0</span></div>
+                    <div class="data-row"><span class="label">Events</span><span class="value"
+                            id="beh-scroll-events">0</span></div>
+                </div>
+            </div>
+
+            <!-- Typing Behavior -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="icon">⌨️</span> Typing Behavior
+                </div>
+                <div class="card-body">
+                    <div class="data-row"><span class="label">Keys Pressed</span><span class="value"
+                            id="beh-type-keys">0</span></div>
+                    <div class="data-row"><span class="label">Hold Time</span><span class="value"
+                            id="beh-type-hold">N/A</span></div>
+                    <div class="data-row"><span class="label">Key Interval</span><span class="value"
+                            id="beh-type-interval">N/A</span></div>
+                    <div class="data-row"><span class="label">Typing Speed</span><span class="value"
+                            id="beh-type-speed">0 CPM</span></div>
+                </div>
+            </div>
+
+            <!-- Attention -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="icon">👀</span> Attention Tracking
+                </div>
+                <div class="card-body">
+                    <div class="data-row"><span class="label">Tab Switches</span><span class="value"
+                            id="att-tabs">0</span></div>
+                    <div class="data-row"><span class="label">Focus Time</span><span class="value"
+                            id="att-focus">0s</span></div>
+                    <div class="data-row"><span class="label">Away Time</span><span class="value"
+                            id="att-away">0s</span></div>
+                    <div class="data-row"><span class="label">Session</span><span class="value"
+                            id="att-session">0s</span></div>
+                    <div class="data-row"><span class="label">First Interaction</span><span class="value"
+                            id="att-first">None</span></div>
+                </div>
+            </div>
+
+            <!-- Miscellaneous -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="icon">🔐</span> Logged Into
+                </div>
+                <div class="card-body">
+                    <div class="data-row"><span class="label">Google</span><span class="value"
+                            id="login-google">Checking...</span></div>
+                    <div class="data-row"><span class="label">Facebook</span><span class="value"
+                            id="login-facebook">Checking...</span></div>
+                    <div class="data-row"><span class="label">Twitter</span><span class="value"
+                            id="login-twitter">Checking...</span></div>
+                    <div class="data-row"><span class="label">GitHub</span><span class="value"
+                            id="login-github">Checking...</span></div>
+                    <div class="data-row"><span class="label">Reddit</span><span class="value"
+                            id="login-reddit">Checking...</span></div>
+                </div>
+            </div>
+
+            <!-- Crypto Wallets -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="icon">💰</span> Crypto Wallets
+                </div>
+                <div class="card-body">
+                    <div class="data-row"><span class="label">MetaMask</span><span class="value"
+                            id="wallet-metamask">...</span></div>
+                    <div class="data-row"><span class="label">Phantom</span><span class="value"
+                            id="wallet-phantom">...</span></div>
+                    <div class="data-row"><span class="label">Coinbase</span><span class="value"
+                            id="wallet-coinbase">...</span></div>
+                    <div class="data-row"><span class="label">Trust</span><span class="value"
+                            id="wallet-trust">...</span></div>
+                </div>
+            </div>
+
+            <!-- VPN -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="icon">🛡️</span> VPN/Proxy
+                </div>
+                <div class="card-body">
+                    <div class="data-row"><span class="label">Likely VPN</span><span class="value"
+                            id="vpn-likely">...</span></div>
+                    <div class="data-row"><span class="label">TZ Mismatch</span><span class="value"
+                            id="vpn-tz">...</span></div>
+                    <div class="data-row"><span class="label">WebRTC Leak</span><span class="value"
+                            id="vpn-webrtc">...</span></div>
+                </div>
+            </div>
+
+            <!-- You Right Now -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="icon">👁️</span> You Right Now
+                </div>
+                <div class="card-body">
+                    <div class="data-row"><span class="label">DevTools</span><span class="value"
+                            id="rt-devtools">No</span></div>
+                    <div class="data-row"><span class="label">Status</span><span class="value"
+                            id="rt-status">Active</span></div>
+                    <div class="data-row"><span class="label">Idle Time</span><span class="value" id="rt-idle">0s</span>
+                    </div>
+                    <div class="data-row"><span class="label">Times AFK</span><span class="value" id="rt-afk">0</span>
+                    </div>
+                    <div class="data-row"><span class="label">Mouse In Window</span><span class="value"
+                            id="rt-mouse">Yes</span></div>
+                </div>
+            </div>
+
+            <!-- Emotions -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="icon">❤️</span> Your Emotions
+                </div>
+                <div class="card-body">
+                    <div class="data-row"><span class="label">Rage Clicks</span><span class="value"
+                            id="emo-rage">0</span></div>
+                    <div class="data-row"><span class="label">Exit Intents</span><span class="value"
+                            id="emo-exit">0</span></div>
+                    <div class="data-row"><span class="label">Engagement</span><span class="value"
+                            id="emo-engage">50%</span></div>
+                    <div class="data-row"><span class="label">Handedness</span><span class="value"
+                            id="emo-hand">...</span></div>
+                </div>
+            </div>
+
+            <!-- Copy/Paste -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="icon">📋</span> Copy/Paste
+                </div>
+                <div class="card-body">
+                    <div class="data-row"><span class="label">Selections</span><span class="value"
+                            id="cp-select">0</span></div>
+                    <div class="data-row"><span class="label">Last Selected</span><span class="value"
+                            id="cp-last">None</span></div>
+                    <div class="data-row"><span class="label">Copies</span><span class="value" id="cp-copies">0</span>
+                    </div>
+                    <div class="data-row"><span class="label">Pastes</span><span class="value" id="cp-pastes">0</span>
+                    </div>
+                    <div class="data-row"><span class="label">Right Clicks</span><span class="value"
+                            id="cp-right">0</span></div>
+                    <div class="data-row"><span class="label">Screenshots</span><span class="value"
+                            id="cp-screen">0</span></div>
+                </div>
+            </div>
+
+        </div>
+
+        <footer class="footer">
+            <p>ADVANCED FINGERPRINT TRACKER | EDUCATIONAL PURPOSE ONLY</p>
+        </footer>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+
+</html>
